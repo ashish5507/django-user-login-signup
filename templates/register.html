@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>registration page</title>
+    <style>
+        h1{
+            color: blue;
+        }
+        h4{
+            color:red;
+        }
+    </style>
+</head>
+<body>
+    <h1>registration form</h1>
+    <form action="register" method='POST' required>
+        {% for message in messages %}
+        <h4>{{message}} </h4>
+        {% endfor %}
+        {% csrf_token %}
+        <p>Enter your name: </p>
+        <input type="text" name="username" required>
+        <p>Enter your email</p>
+        <input type="email" name="useremail" required>
+        <p>Enter your password</p>
+        <input type="password" name="pass1" required>
+        <p>Re-enter your password</p>
+        <input type="password" name="pass2" required><br>
+        <input type="submit">
+    </form>
+</body>
+</html>
